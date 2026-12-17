@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artifacts (rebuild locally with PyInstaller instead)
+build/
+dist/
+*.exe
+*.rar
+*.zip
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
