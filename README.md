@@ -1,108 +1,136 @@
-# ⏱️ Shutdown Timer
+<h1 align="center">🌙 Shutdown Timer</h1>
 
 <p align="center">
-  <img src="screenshot.png" alt="Shutdown Timer app" width="340">
+  <b>Pick a time. Hit Start. Walk away.</b><br>
+  Your Windows PC shuts itself down — right on schedule.
 </p>
 
 <p align="center">
-  <strong>A beautiful, lightweight countdown timer that shuts down your Windows PC automatically.</strong><br>
-  Pick a time, hit <em>Start</em>, and walk away — your computer takes care of the rest.
-</p>
-
-<p align="center">
+  <a href="https://github.com/abdelfattahaboud/shutdown-timer/releases"><img src="https://img.shields.io/github/v/release/abdelfattahaboud/shutdown-timer?color=8a64a6&label=download%20the%20app&logo=windows" alt="Latest release"></a>
+  <img src="https://img.shields.io/github/downloads/abdelfattahaboud/shutdown-timer/total?color=ff8fb8" alt="Total downloads">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Windows">
-  <img src="https://img.shields.io/badge/GUI-Tkinter%20%2B%20Pillow-8a64a6" alt="Tkinter + Pillow">
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10/11">
   <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
 </p>
+
+<p align="center">
+  <img src="screenshot.png" alt="Shutdown Timer app" width="330">
+</p>
+
+<p align="center"><i>A hand-drawn gradient interface with a live countdown ring — no boring default widgets.</i></p>
+
+---
+
+## 📖 Contents
+
+- [✨ Features](#-features)
+- [🚀 Get Started](#-get-started)
+- [🎛️ How to Use](#️-how-to-use)
+- [⚙️ How It Works](#️-how-it-works)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [🗂️ Project Structure](#️-project-structure)
+- [📝 Good to Know](#-good-to-know)
 
 ---
 
 ## ✨ Features
 
-- **Visual countdown** — a live timer ring that drains smoothly as time passes, with the exact shutdown time shown (`Shuts down at 11:30 PM`)
-- **Hours & minutes controls** — set anywhere from 1 minute to 99 hours 59 minutes with the `+` / `−` buttons (hold to repeat), or scroll with the mouse wheel
-- **Quick presets** — one click for `15 min`, `30 min`, `1 hour`, or `2 hours`
-- **One-click cancel** — abort a scheduled shutdown instantly
-- **Custom-drawn interface** — gradient background, anti-aliased shapes, and crisp rendering on high-DPI (HiDPI) displays; no clunky default widgets
-- **Runs silently** — schedules the shutdown through Windows itself, with no console window popping up
-- **Standalone executable** — buildable into a single `ShutdownTimer.exe` that needs no Python installation
+| | |
+|---|---|
+| ⏳ **Live countdown ring** | A gradient ring (cyan → pink) that drains smoothly as time passes |
+| 🕑 **Exact shutdown clock** | Shows the precise time your PC will turn off — e.g. *“Shuts down at 11:30 PM”* |
+| 🎚️ **Hours & minutes dials** | 0–99 hours, 0–59 minutes — tap `+`/`−` (hold to repeat) or scroll with the mouse wheel |
+| ⚡ **One-tap presets** | `15 min` · `30 min` · `1 hour` · `2 hours` |
+| 🔴 **Running indicator** | The status pill switches from *Idle* to a glowing *Running* |
+| ↩️ **One-click cancel** | Changed your mind? Abort the scheduled shutdown instantly |
+| ✨ **Crisp on any screen** | Fully custom-drawn, anti-aliased and HiDPI-aware interface |
+| 💻 **Standalone app** | Ships as a single `ShutdownTimer.exe` — no Python needed to run it |
 
-## 🚀 Quick Start
+## 🚀 Get Started
 
-### Option A — Run from source
+### Option 1 — Just run it (recommended)
 
-**Requirements:** Python 3.10 or newer on Windows.
+1. Download **`ShutdownTimer.exe`** from the [**latest release**](https://github.com/abdelfattahaboud/shutdown-timer/releases)
+2. Double-click it — that's all. No installation, no dependencies.
+
+> [!NOTE]
+> Windows SmartScreen may warn on first launch because the app isn't code-signed. Click **More info → Run anyway**.
+
+### Option 2 — Run from source
 
 ```bash
 git clone https://github.com/abdelfattahaboud/shutdown-timer.git
 cd shutdown-timer
 
-# Install the only dependency (Pillow)
-pip install -r requirements.txt
-
-# Run it
+pip install -r requirements.txt   # Pillow — the only dependency
 python shutdown_timer.py
 ```
 
-> **Tip:** You can also just double-click the prebuilt `ShutdownTimer.exe` if one is available in the [Releases](https://github.com/abdelfattahaboud/shutdown-timer/releases) section — no installation needed.
-
-### Option B — Build your own `.exe`
+<details>
+<summary><b>🔨 Build your own .exe</b></summary>
 
 ```bash
 pip install pyinstaller
 pyinstaller --noconfirm --onefile --windowed --icon=icon.ico --name ShutdownTimer shutdown_timer.py
 ```
 
-The executable will be created in the `dist\` folder. (An equivalent `ShutdownTimer.spec` file is included in this repo.)
+The finished app lands in `dist\ShutdownTimer.exe`. An equivalent `ShutdownTimer.spec` is included in this repo.
+
+</details>
 
 ## 🎛️ How to Use
 
-1. **Set the time** — use the `+` / `−` buttons on the Hours and Minutes cards, scroll over a card, or tap a quick preset chip (15 min / 30 min / 1 hour / 2 hours).
-2. **Press `Start timer`** — the status changes to *Running*, the ring starts draining, and you'll see the exact clock time your PC will shut down.
-3. **Changed your mind?** Press `Cancel` to abort — Windows will confirm the shutdown was cancelled.
+1. **Set the time** — use the `+` / `−` buttons on the Hours and Minutes cards, scroll over a card, or tap a quick-preset chip.
+2. **Press `Start timer`** — the pill flips to *Running*, the ring starts draining, and you'll see the exact clock time of the shutdown.
+3. **Changed your mind?** Press `Cancel` — Windows confirms the shutdown was aborted.
 
-> ⚠️ **Warning:** When the timer reaches zero, Windows shuts down immediately. Save your work before starting a timer!
+> [!WARNING]
+> When the countdown hits zero, Windows shuts down **immediately**. Save your work before starting a timer!
 
 ## ⚙️ How It Works
 
-The app delegates the actual shutdown to Windows' built-in `shutdown` command:
-
-| Action | Command |
-| --- | --- |
-| Schedule shutdown | `shutdown /s /t <seconds>` |
-| Cancel shutdown | `shutdown /a` |
-
-The countdown ring, clock display, and status pill are updated by the app itself every 200&nbsp;ms using `time.time()` against the scheduled end time, so the display stays accurate even if the window is idle.
-
-## 🗂️ Project Structure
-
+```mermaid
+flowchart LR
+    A[Pick a time] --> B[Start timer]
+    B --> C["Windows: shutdown /s /t"]
+    C --> D[Countdown ring drains]
+    D --> E[PC shuts down]
+    B -->|Cancel| F["Windows: shutdown /a"]
 ```
-shutdown-timer/
-├── shutdown_timer.py    # The entire app (UI + timer logic)
-├── icon.ico             # App icon used for the executable
-├── ShutdownTimer.spec   # PyInstaller build configuration
-├── screenshot.png       # Screenshot shown above
-├── requirements.txt     # Python dependencies
-└── README.md
-```
+
+The app delegates the shutdown itself to Windows (`shutdown /s /t <seconds>` to schedule, `shutdown /a` to abort), and updates its own countdown display every 200 ms against the scheduled end time — so the ring and clock stay perfectly in sync.
 
 ## 🛠️ Tech Stack
 
-| Component | Technology |
-| --- | --- |
-| Language | Python 3 |
-| GUI | Tkinter (built-in) with a fully custom-drawn `Canvas` interface |
-| Rendering | Pillow (PIL) — supersampled, anti-aliased graphics |
+| Layer | Technology |
+|---|---|
+| Language | 🐍 Python 3 |
+| Interface | Tkinter `Canvas`, fully custom-drawn (no default widgets) |
+| Rendering | Pillow — supersampled, anti-aliased graphics, HiDPI-aware |
 | Shutdown control | Windows `shutdown.exe` via `subprocess` |
-| Packaging | PyInstaller |
+| Packaging | PyInstaller → single-file `.exe` |
 
-## 📝 Notes
+## 🗂️ Project Structure
 
-- **Closing the app does not cancel the shutdown.** Once started, Windows itself owns the countdown. Press `Cancel` *inside the app* before closing it if you want to abort.
-- Starting a new timer while one is running automatically replaces the previous one.
-- Works on Windows 10 and 11. The shutdown command itself is part of every modern Windows version.
+```text
+shutdown-timer/
+├── shutdown_timer.py    # The whole app — UI + timer logic
+├── ShutdownTimer.spec   # PyInstaller build configuration
+├── icon.ico             # App icon
+├── screenshot.png       # Screenshot used in this README
+├── requirements.txt     # Dependencies (Pillow)
+└── README.md
+```
 
-## 📄 License
+## 📝 Good to Know
 
-Released under the [MIT License](LICENSE) — feel free to use, modify, and share.
+- **Closing the app does not cancel the shutdown.** Once started, Windows owns the countdown — press `Cancel` *inside the app* first if you want to abort.
+- Starting a new timer while one is running automatically replaces the old one.
+- Runs on Windows 10 and 11.
+
+---
+
+<p align="center">
+  <b>Made with 🐍 Python, Tkinter & Pillow</b><br>
+  <sub>Released under the <a href="LICENSE">MIT License</a> — use it, remix it, share it.</sub>
+</p>
